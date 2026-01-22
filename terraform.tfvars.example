@@ -1,0 +1,42 @@
+# =============================================================================
+# Terraform 変数値設定ファイル（サンプル）
+# =============================================================================
+# 
+# 使用方法:
+# 1. このファイルをコピーして terraform.tfvars を作成
+#    cp terraform.tfvars.example terraform.tfvars
+# 
+# 2. db_password を実際のパスワードに変更
+# 
+# 3. 必要に応じて他の値も変更
+# =============================================================================
+
+# AWSリージョン
+aws_region = "ap-northeast-1"
+
+# プロジェクト名（リソース名のプレフィックス）
+project_name = "webapp"
+
+# VPC CIDR
+vpc_cidr = "10.0.0.0/16"
+
+# サブネット CIDR
+public_subnet_cidr   = "10.0.1.0/24"
+private_subnet_cidrs = ["10.0.2.0/24", "10.0.3.0/24"]
+
+# アベイラビリティゾーン
+availability_zones = ["ap-northeast-1a", "ap-northeast-1c"]
+
+# EC2インスタンスタイプ（無料枠: t2.micro）
+ec2_instance_type = "t2.micro"
+
+# RDSインスタンスクラス
+db_instance_class = "db.t3.micro"
+
+# データベース設定
+db_name     = "appdb"
+db_username = "admin"
+
+# ★★★ 以下は必ず変更してください ★★★
+# パスワードは8文字以上、英数字を含めてください
+db_password = "YourSecurePassword123!"
